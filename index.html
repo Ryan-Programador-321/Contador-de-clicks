@@ -1,0 +1,163 @@
+<!-- 
+PROJETO: Contador de clicks
+
+FUNCIONAMENTO:
+- Incrementa um número a cada clique no botão
+- Mostra o valor atualizado na tela
+- Permite resetar o contador para 0
+- Mantém o valor salvo mesmo após recarregar a página
+
+ESTADO:
+- contador (number)
+
+PERSISTÊNCIA:
+- localStorage (chave: "contador")
+
+FLUXO:
+1. Ao carregar a página:
+   - pega o valor salvo no localStorage
+   - se não existir, começa em 0
+   - mostra o valor na tela
+
+2. Quando o botão de clique é pressionado:
+   - incrementa o contador
+   - atualiza a interface
+   - salva o novo valor no localStorage
+
+3. Quando o botão de reset é pressionado:
+   - define contador como 0
+   - atualiza a interface
+   - salva o valor no localStorage
+ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial;
+  background: #3e3e3e;
+  
+}
+
+.container {
+    background-color: rgb(255, 255, 255);
+    width: 90%;
+    height: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 10px;
+    color: rgb(52, 52, 52);
+    box-shadow: 2px 2px 5px black;
+    border-radius: 15px;
+    border: 2px solid rgb(0, 0, 0);
+}
+
+.container div{
+    display: flex;
+    gap: 15px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 10px;
+  border: none;
+  background-color: #4CAF50;
+  color: white;
+  transition: transform 0.1s ease;
+  border: 2px solid rgb(79, 79, 79);
+}
+
+#btnResetar{
+    background-color: #de3829;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+    
+        <h1>Número de clicks: <span id="contador">0</span></h1>
+
+        <div>
+        <button id="btn">Click aqui!</button>
+        <button id="btnResetar">Resetar</button>
+        </div>
+
+    </div>
+
+    <script>
+        //======================================================================================================
+        // CONTADOR DE CLICKS
+
+        //uma variável pro contador. O valor dela pode ser pego do armazenamento local dentro da chave 'contador' em formato de número dentro do navegador ou se não tiver nada lá, começa em 0
+        let contador = Number(localStorage.getItem('contador')) || 0;
+        
+        //pego os elementos html e associo a uma variável
+        const $btn = document.getElementById('btn'); //botão para clicar
+        const $btnResetar = document.getElementById('btnResetar'); //botão para resetar
+        const $contagem = document.getElementById('contador'); //span que mostra o número do contador html
+
+        //garante que o numero do armazenamento local apareça
+        $contagem.textContent = contador;
+
+        //coloco um evento de escuta de click no botão
+        $btn.addEventListener('click', () => {
+            
+            //quado houver um click, o valor da variável contador aumenta em 1 independente de ser zero ou o valor salv na memória
+            contador++;
+
+            //o numero do contador recebe o valor do contador
+            $contagem.textContent = contador;
+
+            //salva a variável contador na chave 'contador' dentro do local storage no navegador
+            localStorage.setItem('contador', contador);
+
+        })
+        //===================================================================================================
+
+
+
+
+        //===================================================================================================
+        //RESETAR CONTADOR
+
+        $btnResetar.addEventListener('click', () => {
+            
+            contador = 0;
+
+            $contagem.textContent = contador;
+
+            //garante que o reset (0) seja salvo no local storage
+            localStorage.setItem('contador', contador)
+        })
+        //===================================================================================================
+    </script>
+</body>
+</html>
